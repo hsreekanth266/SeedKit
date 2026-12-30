@@ -48,10 +48,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Okuyasu266/SeedKit.git"
+    "url": "git+https://github.com/hsreekanth266/SeedKit.git"
   },
-  "homepage": "https://github.com/Okuyasu266/SeedKit#readme",
+  "homepage": "https://github.com/hsreekanth266/SeedKit#readme",
   "bugs": {
-    "url": "https://github.com/Okuyasu266/SeedKit/issues"
+    "url": "https://github.com/hsreekanth266/SeedKit/issues"
   }
 }
