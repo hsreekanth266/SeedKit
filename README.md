@@ -91,3 +91,7 @@ use PGlite, so you don't need a database server.
 
 There's more in [docs/architecture.md](docs/architecture.md) and
 [docs/validation.md](docs/validation.md).
+
+## License
+
+[MIT](LICENSE)

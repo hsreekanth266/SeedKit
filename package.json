@@ -29,7 +29,7 @@
     "cli"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@faker-js/faker": "10.6.0",
     "commander": "^15.1.0",
