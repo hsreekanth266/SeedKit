@@ -1,0 +1,49 @@
+{
+  "name": "seedkit-cli",
+  "version": "0.1.0",
+  "description": "Generate realistic, reproducible, fictional datasets for web application development",
+  "type": "module",
+  "bin": {
+    "seedkit": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "node scripts/test.mjs run",
+    "seedkit": "tsx src/cli/index.ts",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "seed",
+    "synthetic-data",
+    "postgresql",
+    "faker",
+    "cli"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
