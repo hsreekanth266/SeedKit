@@ -1,6 +1,6 @@
 {
   "name": "seedkit-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate realistic, reproducible, fictional datasets for web application development",
   "type": "module",
   "bin": {
