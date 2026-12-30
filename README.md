@@ -4,19 +4,18 @@ A command-line tool that generates fake but believable data for web app developm
 Give it a seed and you get the same users, students, tutors, bookings and invoices
 every time, as JSON, CSV, SQL or rows in PostgreSQL.
 
-SeedKit isn't on npm yet. When it is, the package will be `seedkit-cli`. The package
-called `seedkit` is somebody else's project.
+The npm package is `seedkit-cli`. The one called `seedkit` is somebody else's project.
 
 ## Getting started
 
 You need Node.js 22.13 or later.
 
 ```sh
-npm install
-npm run seedkit -- init
-npm run seedkit -- generate --seed 42
-npm run seedkit -- validate
-npm run seedkit -- export --to csv
+npm install --save-dev seedkit-cli
+npx seedkit init
+npx seedkit generate --seed 42
+npx seedkit validate
+npx seedkit export --to csv
 ```
 
 `init` creates `seedkit.config.json`, where you set the seed, the date the data treats
@@ -32,13 +31,19 @@ invalid.
 
 ## PostgreSQL
 
-Copy `.env.example` to `.env` and set `SEEDKIT_DATABASE_URL` to a development database
-you don't mind losing. Then:
+Add `SEEDKIT_DATABASE_URL` to your `.env` file, pointing at a development database you
+don't mind losing:
+
+```
+SEEDKIT_DATABASE_URL=postgres://postgres:postgres@localhost:5432/seedkit_dev
+```
+
+Then:
 
 ```sh
-npm run seedkit -- export --to postgres
-npm run seedkit -- reset --dry-run
-npm run seedkit -- reset
+npx seedkit export --to postgres
+npx seedkit reset --dry-run
+npx seedkit reset
 ```
 
 SeedKit creates its own schema, called `seedkit`, and leaves your other tables alone.
@@ -49,7 +54,8 @@ config.
 
 ## Claude skill
 
-To use the skill, copy `skills/seedkit` into `.claude/skills/` in your project. It
+To use the skill, copy `node_modules/seedkit-cli/skills/seedkit` into
+`.claude/skills/` in your project. It
 helps pick a dataset, runs validation and explains errors.
 
 It's told not to reset databases or read credentials, but that only holds while the
@@ -80,9 +86,11 @@ refuses to run without an interactive terminal.
 ## Development
 
 ```sh
+npm install
 npm test
 npm run typecheck
 npm run build
+npm run seedkit -- generate
 ```
 
 Use `npm test` instead of calling Vitest directly. On Windows, Vitest breaks if the
